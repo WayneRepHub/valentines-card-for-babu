@@ -1,0 +1,508 @@
+/* BODY */
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #f0e6f6;
+  font-family: "Dancing Script", cursive;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+/* ENVELOPE WRAPPER */
+.envelope-wrapper {
+  width: 90%;
+  max-width: 320px;
+  perspective: 1000px;
+  margin-bottom: 30px;
+}
+
+/* ENVELOPE */
+#envelope {
+  position: relative;
+  top: 180px;
+  width: 100%;
+  height: 200px;
+  border-radius: 6px;
+  background-color: #d9534f;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+  overflow: visible;
+  margin: 0 auto;
+}
+
+/* FLAP - FIXED */
+.flap {
+  position: absolute;
+  top: 0;
+  left: 0; /* Changed from left: 50% */
+  width: 100%;
+  height: 100px;
+  background-color: #d9534f;
+  transform-origin: top;
+  pointer-events: none;
+  transition: transform 0.6s ease-in-out;
+  z-index: 5;
+  border-radius: 6px 6px 0 0;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* POCKET - MAIN ENVELOPE BODY */
+.pocket {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 120px;
+  background: linear-gradient(to bottom, #ff6f61 70%, #f5a3a2 100%);
+  border-radius: 0 0 6px 6px;
+  z-index: 2;
+}
+
+/* LETTER - FIXED */
+.letter {
+  position: absolute;
+  top: 20px;
+  left: 5%;
+  background-color: #fff;
+  width: 90%;
+  padding: 25px 20px 35px 20px; /* Added bottom padding for buttons */
+  border-radius: 6px;
+  box-shadow: 0 2px 26px rgba(0, 0, 0, 0.12);
+  font-size: 1.2rem;
+  line-height: 1.6em;
+  text-align: center;
+  transition: all 0.6s ease-in-out;
+  z-index: 1;
+  height: auto;
+  min-height: 150px;
+  max-height: 100px;
+  overflow-y: hidden;
+  box-sizing: border-box;
+}
+
+/* WORDS */
+.words {
+  margin: 0.5em 0;
+  background-color: transparent;
+}
+
+.words.line1 {
+  font-weight: bold;
+  font-size: 1.4rem;
+  margin-bottom: 1em;
+}
+
+/* OPEN/CLOSE FLAP ANIMATION - FIXED */
+.open .flap {
+  transform: rotateX(-180deg); /* Removed translateX(-50%) */
+  z-index: 1;
+}
+
+.close .flap {
+  transform: rotateX(0deg); /* Removed translateX(-50%) */
+  z-index: 5;
+}
+
+/* LETTER SLIDE - FIXED TO POP OUT MORE */
+.open .letter {
+  transform: translateY(-250px);
+  max-height: 550px; /* Increased to accommodate buttons */
+  overflow-y: auto;
+  z-index: 10;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
+}
+
+.close .letter {
+  transform: translateY(0);
+  overflow-y: hidden;
+}
+
+/* HEARTS ANIMATION - UPDATED FOR POP-OUT EFFECT */
+.hearts {
+  position: absolute;
+  top: 90px;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  height: 0;
+  opacity: 0;
+  transition: opacity 0.3s ease-in-out;
+}
+
+.heart {
+  position: absolute;
+  bottom: 0;
+  pointer-events: none;
+  width: 50px;
+  height: 50px;
+  opacity: 0; /* Start hidden */
+}
+
+.heart:before,
+.heart:after {
+  position: absolute;
+  content: "";
+  width: 25px;
+  height: 40px;
+  background: #e60073;
+  border-radius: 25px 25px 0 0;
+  transform-origin: 0 100%;
+}
+
+.heart:before {
+  left: 25px;
+  transform: rotate(-45deg);
+}
+
+.heart:after {
+  left: 0;
+  transform: rotate(45deg);
+}
+
+/* HEARTS ONLY VISIBLE WHEN ENVELOPE IS OPEN */
+.open .hearts {
+  opacity: 1;
+  z-index: 9999;
+}
+
+.open .heart {
+  opacity: 1; /* Make hearts visible when open */
+  z-index: 9999;
+}
+
+.close .heart {
+  opacity: 0; /* Hide hearts when closed */
+  animation: none !important; /* Stop all animations when closed */
+}
+
+/* HEART ANIMATIONS - UPDATED FOR PROPER FLOAT UP */
+.a1 { 
+  left: 20%; 
+  bottom: 0;
+  transform: scale(0.6); 
+  animation: floatUpSway1 6s ease-out forwards; 
+}
+
+.a2 { 
+  left: 55%; 
+  bottom: 0;
+  transform: scale(1); 
+  animation: floatUpSway2 7s ease-out 0.5s forwards; 
+}
+
+.a3 { 
+  left: 10%; 
+  bottom: 0;
+  transform: scale(0.8); 
+  animation: floatUpSway3 8s ease-out 1s forwards; 
+}
+
+/* COMBINED ANIMATIONS THAT INCLUDE BOTH FLOAT UP AND SWAY */
+@keyframes floatUpSway1 {
+  0% {
+    bottom: 0;
+    opacity: 0;
+    transform: scale(0.6) translate(0, 0);
+  }
+  20% {
+    opacity: 1;
+  }
+  25% {
+    transform: scale(0.6) translate(0, -50px);
+  }
+  50% {
+    transform: scale(0.6) translate(15px, -200px);
+  }
+  75% {
+    transform: scale(0.6) translate(0, -400px);
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    bottom: 100vh;
+    opacity: 0;
+    transform: scale(0.6) translate(-15px, -800px);
+  }
+}
+
+@keyframes floatUpSway2 {
+  0% {
+    bottom: 0;
+    opacity: 0;
+    transform: scale(1) translate(0, 0);
+  }
+  20% {
+    opacity: 1;
+  }
+  25% {
+    transform: scale(1) translate(0, -60px);
+  }
+  50% {
+    transform: scale(1) translate(-10px, -250px);
+  }
+  75% {
+    transform: scale(1) translate(0, -450px);
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    bottom: 100vh;
+    opacity: 0;
+    transform: scale(1) translate(10px, -900px);
+  }
+}
+
+@keyframes floatUpSway3 {
+  0% {
+    bottom: 0;
+    opacity: 0;
+    transform: scale(0.8) translate(0, 0);
+  }
+  20% {
+    opacity: 1;
+  }
+  25% {
+    transform: scale(0.8) translate(0, -70px);
+  }
+  50% {
+    transform: scale(0.8) translate(20px, -300px);
+  }
+  75% {
+    transform: scale(0.8) translate(0, -500px);
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    bottom: 100vh;
+    opacity: 0;
+    transform: scale(0.8) translate(-20px, -1000px);
+  }
+}
+
+/* RESPONSE BUTTONS STYLES */
+.response-container {
+  margin-top: 20px;
+  text-align: center;
+  position: relative;
+}
+
+.response-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  margin-top: 15px;
+  position: relative;
+}
+
+.response-btn {
+  padding: 12px 30px;
+  font-size: 1.3rem;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: "Dancing Script", cursive;
+  font-weight: bold;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  min-width: 100px;
+}
+
+.yes-btn {
+  background-color: #4CAF50;
+  color: white;
+  position: relative;
+  z-index: 20;
+}
+
+.yes-btn:hover {
+  background-color: #45a049;
+  transform: scale(1.05);
+  box-shadow: 0 6px 12px rgba(76, 175, 80, 0.3);
+}
+
+.no-btn {
+  background-color: #ff4444;
+  color: white;
+  position: relative;
+  z-index: 20;
+}
+
+.no-btn:hover {
+  background-color: #ff3333;
+  transform: scale(1.05);
+  box-shadow: 0 6px 12px rgba(255, 68, 68, 0.3);
+}
+
+/* For when No button is moved around */
+.no-btn.moving {
+  position: absolute;
+  transition: none !important;
+  z-index: 100;
+}
+
+/* THANK YOU MESSAGE */
+.thank-you-message {
+  display: none;
+  font-size: 2rem;
+  color: #4CAF50;
+  font-weight: bold;
+  margin: 20px 0;
+}
+
+@keyframes heartBeat {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+/* Celebration hearts */
+.celebration-heart {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+}
+
+.open .letter {
+  transform: translateY(-250px);
+  max-height: 500px;
+  overflow-y: auto;
+  z-index: 20; /* Highest z-index when open */
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
+}
+
+/* RESET BUTTONS */
+.reset {
+  text-align: center;
+  top: 50px;
+  margin-top: 172px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  position: relative;
+  z-index: 5; /* Lower z-index so letter can be above it */
+}
+
+/* When envelope is open, reset buttons should be behind */
+.open ~ .reset {
+  z-index: 1;
+}
+
+.reset button {
+  font-weight: 800;
+  background-color: transparent;
+  border: 2px solid #d9534f;
+  border-radius: 4px;
+  color: #d9534f;
+  font-size: 14px;
+  text-transform: uppercase;
+  padding: 10px 25px;
+  min-width: 120px;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  font-family: "Dancing Script", cursive;
+  font-size: 1.2rem;
+}
+
+.reset button:hover {
+  background-color: #d9534f;
+  color: #fff;
+}
+
+/* RESPONSIVE FOR MOBILE */
+@media (max-width: 480px) {
+  body {
+    padding: 10px;
+  }
+  
+  .letter {
+    font-size: 1rem;
+    padding: 15px 10px 25px 10px;
+    max-height: 250px;
+  }
+
+  .flap {
+    height: 80px;
+  }
+
+  #envelope {
+    height: 160px;
+  }
+  
+  .open .letter {
+    transform: translateY(-200px);
+    max-height: 450px;
+  }
+  
+  .reset {
+    flex-direction: column;
+    gap: 10px;
+    align-items: center;
+    margin-top: 60px;
+  }
+  
+  .reset button {
+    width: 200px;
+    max-width: 90%;
+  }
+  
+  /* Smaller response buttons on mobile */
+  .response-btn {
+    padding: 10px 20px;
+    font-size: 1.1rem;
+    min-width: 80px;
+  }
+  
+  .response-buttons {
+    gap: 20px;
+  }
+  
+  /* Smaller hearts on mobile */
+  .heart {
+    width: 40px;
+    height: 40px;
+  }
+  
+  .heart:before,
+  .heart:after {
+    width: 20px;
+    height: 32px;
+  }
+  
+  .heart:before {
+    left: 20px;
+  }
+}
+
+/* Add envelope shadow enhancement */
+#envelope:before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 6px;
+  box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.1);
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* Add some extra hearts for more effect */
+.heart.a4 { 
+  left: 80%; 
+  transform: scale(0.7); 
+  animation: popOut 1s ease-out 0.3s forwards, floatUp 4s ease-in-out 1.3s infinite alternate; 
+}
+
+.heart.a5 { 
+  left: 35%; 
+  transform: scale(0.9); 
+  animation: popOut 1s ease-out 0.5s forwards, floatUp 4s ease-in-out 1.5s infinite alternate; 
+}
